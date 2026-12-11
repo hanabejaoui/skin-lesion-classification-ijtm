@@ -1,0 +1,16 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+opencv-python
+Pillow
+ImageHash
+pybktree
+requests
+tqdm
+rarfile
+statsmodels
+# Install the TensorFlow version appropriate to the experiment (see README).
+# Original training: tensorflow==2.19.0
+# Additional training/external inference: tensorflow==2.21.0
