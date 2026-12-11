@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skin Lesion App</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <script>
+      fetch("/check-auth").then((res) => {
+        if (!res.ok) {
+          window.location.href = "login.html";
+        }
+      });
+    </script>
+
+    <main class="container">
+      <!-- Header / Intro -->
+      <section class="hero-card">
+        <div class="app-icon">🔬</div>
+
+        <div>
+          <h1>Skin Lesion App</h1>
+          <p class="subtitle">
+            AI-powered skin lesion analysis for research and educational purposes.
+          </p>
+        </div>
+      </section>
+
+      <!-- Description -->
+      <section class="info-card">
+        <p class="description">
+          EfficientNet-B0 research prototype |
+Internal ROC-AUC: 0.8740 |
+External ROC-AUC: 0.7651.
+        </p>
+      </section>
+
+      <!-- Upload Section -->
+      <section class="card">
+        <h2>1. Upload Skin Lesion Image</h2>
+
+        <label class="upload-box" for="imageInput">
+          <span class="upload-icon">⬆️</span>
+          <strong>Choose a skin lesion image</strong>
+          <small>JPEG image only (maximum 10 MB)</small>
+        </label>
+
+        <input type="file" id="imageInput" accept="image/jpeg" />
+        <div class="preview-section">
+          <h3>Image Preview</h3>
+          <img id="preview" />
+        </div>
+      </section>
+
+      <!-- Consent -->
+      <div class="consent-box">
+        <label class="consent-label">
+          <input type="checkbox" id="consentCheckbox" />
+          <span>
+            I understand that this application does <strong>not</strong> provide a
+            medical diagnosis and is intended for research and educational purposes
+            only.
+          </span>
+        </label>
+      </div>
+
+      <!-- Predict Button -->
+      <button id="predictBtn" disabled>Predict</button>
+
+      <!-- Result -->
+      <section class="card result-section">
+        <h2>2. Research Classification Result</h2>
+        <div id="result"></div>
+      </section>
+
+      <!-- Disclaimer -->
+      <p class="disclaimer">
+        ⚠️ <strong>Disclaimer:</strong> This application is for educational and
+        research purposes only. It does NOT provide medical advice.
+      </p>
+
+      <button id="logoutBtn" type="button" class="logout">
+        Logout
+      </button>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
