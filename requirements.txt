@@ -1,1 +1,5 @@
+# Research dependencies
+-r IJTM_research_notebooks_GitHub/requirements-research.txt
 
+# Web application dependencies are provided separately in:
+# IJTM_web_app_GitHub_source/web-app/ML/requirements.txt
